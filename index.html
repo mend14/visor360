@@ -1,0 +1,85 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>ANALISIS </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Pannellum CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum/build/pannellum.css">
+
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: #000;
+    }
+    #panorama {
+      width: 100%;
+      height: 100%;
+    }
+    .toolbar {
+      position: absolute;
+      top: 30px;
+      left: 40px;
+      z-index: 1000;
+    }
+    .toolbar label {
+      background: rgba(0,0,0,0.6);
+      color: white;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      
+    }
+    .toolbar input {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Contenedor -->
+  <div id="panorama"></div>
+
+  <!-- Botón cargar -->
+  <div class="toolbar">
+    <label>
+      Cargar imagen 360°
+      <input type="file" id="fileInput" accept="image/*">
+    </label>
+  </div>
+
+  <!-- Pannellum JS -->
+  <script src="https://cdn.jsdelivr.net/npm/pannellum/build/pannellum.js"></script>
+  <script>
+    let viewer = null;
+
+    document.getElementById("fileInput").addEventListener("change", function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const url = URL.createObjectURL(file);
+
+      // Si ya hay un visor, destruirlo antes de crear uno nuevo
+      if (viewer) {
+        viewer.destroy();
+      }
+
+      // Crear un visor con la imagen seleccionada
+      viewer = pannellum.viewer('panorama', {
+        type: "equirectangular",
+        panorama: url,
+        autoLoad: true,
+        hfov: 110,
+        pitch: 0,
+        yaw: 0,
+        compass: true
+      });
+    });
+  </script>
+</body>
+</html>
